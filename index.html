@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة تحكم شريف</title>
+<meta name="theme-color" content="#0B1320">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B1320'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23FFB020' font-family='sans-serif'%3E%D8%B4%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0B1320; --card:#131C2B; --card2:#0F1826; --line:rgba(255,255,255,.09);
+    --txt:#F3F6FA; --mut:#96A4B8; --acc:#FFB020; --ok:#34D399; --done:#7DA2FF; --unk:#8A97A8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 100% -10%, #16233A 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color:var(--txt);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.65;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:28px;
+  }
+  .wrap{width:100%; max-width:720px; margin:0 auto; padding:0 14px}
+  a{color:var(--acc); text-decoration:none}
+  h1,h2,h3{margin:0; line-height:1.35; font-weight:700}
+  p{margin:0}
+
+  header.top{
+    position:sticky; top:0; z-index:20;
+    background:rgba(11,19,32,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:12px 0 10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px}
+  .logo{
+    flex:0 0 auto; width:40px; height:40px; border-radius:12px;
+    background:linear-gradient(160deg,#FFB020,#FF8A00); color:#0B1320;
+    display:flex; align-items:center; justify-content:center;
+    font-size:21px; font-weight:800;
+  }
+  h1{font-size:19px}
+  .sub{color:var(--mut); font-size:12.5px; margin-top:1px}
+  .updated{
+    margin-top:9px; display:inline-flex; align-items:center; gap:7px;
+    background:rgba(255,176,32,.11); border:1px solid rgba(255,176,32,.32);
+    color:#FFD27A; border-radius:999px; padding:5px 11px; font-size:12.5px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--acc); flex:0 0 auto}
+
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin:14px 0 6px; min-height:54px; padding:14px 18px;
+    background:linear-gradient(160deg,#FFB020,#FF8A00); color:#0B1320;
+    font-size:17px; font-weight:800; border-radius:14px; text-decoration:none;
+    box-shadow:0 6px 18px rgba(255,176,32,.22);
+  }
+  .cta svg{width:20px; height:20px; flex:0 0 auto}
+  .cta small{font-size:12.5px; font-weight:600; opacity:.75}
+  .cta:active{transform:translateY(1px)}
+
+  section{margin-top:22px}
+  h2{font-size:16px; display:flex; align-items:center; gap:8px; margin-bottom:10px}
+  h2::before{content:""; width:4px; height:17px; border-radius:2px; background:var(--acc); display:inline-block}
+  h2 .count{color:var(--mut); font-size:12.5px; font-weight:400}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:15px; padding:13px; margin-bottom:10px}
+
+  /* channels */
+  .chan h3{font-size:16px}
+  .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:11px}
+  .stat{background:var(--card2); border:1px solid var(--line); border-radius:11px; padding:9px 10px}
+  .stat b{display:block; font-size:20px; line-height:1.25; color:var(--acc)}
+  .stat span{font-size:11.5px; color:var(--mut)}
+
+  /* projects */
+  .proj{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 13px; margin-bottom:8px}
+  .proj h4{margin:0; font-size:15px; font-weight:700}
+  .badge{flex:0 0 auto; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; white-space:nowrap}
+  .badge.ok{color:#0B1320; background:var(--ok)}
+  .badge.done{color:#08122A; background:var(--done)}
+  .badge.unk{color:#0B1320; background:var(--unk)}
+
+  footer{margin-top:26px; border-top:1px solid var(--line); padding-top:14px; color:var(--mut); font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">ش</div>
+      <div>
+        <h1>لوحة تحكم شريف</h1>
+        <p class="sub">المشاريع · القنوات</p>
+      </div>
+    </div>
+    <div class="updated"><span class="dot"></span><span id="updated-txt">آخر تحديث: ١٣ ديسمبر ٢٠٢٦</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="cta" href="https://t.me/instinct_telegram_bot" target="_blank" rel="noopener" aria-label="كلّمني على تليجرام">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.5 3.5 2.9 10.6c-.9.3-.9 1.5 0 1.8l4.4 1.5 1.7 5.2c.3.9 1.4 1 1.9.3l2.4-2.9 4.3 3.2c.7.5 1.7.1 1.9-.8l3-14.1c.2-1-.8-1.8-1.7-1.4Z" fill="#0B1320"/></svg>
+    <span>كلّمني</span>
+    <small>شات تليجرام</small>
+  </a>
+
+  <section id="channels">
+    <h2>القنوات <span class="count" id="ch-count"></span></h2>
+    <div id="channels-body"></div>
+  </section>
+
+  <section id="projects">
+    <h2>المشاريع <span class="count" id="pr-count"></span></h2>
+    <div id="projects-body"></div>
+  </section>
+
+  <footer>
+    <p>الصفحة دي بتعرض أسماء المشاريع وحالتها وأرقام القنوات العامة.</p>
+  </footer>
+</main>
+
+<script>
+const DATA = {
+  channels: [
+    {
+      id: "adam",
+      name: "قناة آدم",
+      stats: [
+        { label: "مشتركين", value: "6" },
+        { label: "فيديو منشور", value: "52" }
+      ]
+    },
+    {
+      id: "teta",
+      name: "حواديت تيتا",
+      stats: [
+        { label: "مشتركين", value: "25" },
+        { label: "فيديو منشور", value: "22" }
+      ]
+    }
+  ],
+  projects: [
+    { name: "نواة", key: "active" },
+    { name: "آدم حروف", key: "active" },
+    { name: "قصص الأنبياء", key: "active" },
+    { name: "حواديت تيتا", key: "active" },
+    { name: "صيدلية يوتوبيا", key: "active" },
+    { name: "المكتبة الرقمية", key: "active" },
+    { name: "نور البيان", key: "done" },
+    { name: "الأرقام", key: "active" },
+    { name: "مسلسل «وعد يا بحر»", key: "unknown" },
+    { name: "متجر غزالة", key: "active" },
+    { name: "مشروع المستقبل", key: "active" },
+    { name: "ألعاب أونلاين", key: "active" },
+    { name: "لعبة لودو APK", key: "active" },
+    { name: "تطبيق شركة الغزالة", key: "active" },
+    { name: "غزالة", key: "active" }
+  ]
+};
+
+const AR_D = "٠١٢٣٤٥٦٧٨٩";
+const ar = s => String(s == null ? "" : s).replace(/[0-9]/g, d => AR_D[+d]);
+
+const STATUS = {
+  active:  { label: "شغال",      cls: "ok"   },
+  done:    { label: "خلص",       cls: "done" },
+  unknown: { label: "مش معروف",  cls: "unk"  }
+};
+
+function el(tag, cls, txt){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt != null) n.textContent = txt;
+  return n;
+}
+
+function renderChannels(){
+  const box = document.getElementById("channels-body");
+  const chans = DATA.channels || [];
+  document.getElementById("ch-count").textContent = "(" + ar(chans.length) + ")";
+  chans.forEach(c => {
+    const card = el("article", "card chan");
+    card.appendChild(el("h3", null, c.name));
+    const stats = el("div", "stats");
+    (c.stats || []).forEach(s => {
+      const st = el("div", "stat");
+      st.appendChild(el("b", null, ar(s.value)));
+      st.appendChild(el("span", null, s.label));
+      stats.appendChild(st);
+    });
+    card.appendChild(stats);
+    box.appendChild(card);
+  });
+}
+
+function renderProjects(){
+  const box = document.getElementById("projects-body");
+  const ps = DATA.projects || [];
+  document.getElementById("pr-count").textContent = "(" + ar(ps.length) + ")";
+  ps.forEach(p => {
+    const st = STATUS[p.key] || STATUS.unknown;
+    const card = el("article", "card proj");
+    card.appendChild(el("h4", null, p.name));
+    card.appendChild(el("span", "badge " + st.cls, st.label));
+    box.appendChild(card);
+  });
+}
+
+renderChannels();
+renderProjects();
+</script>
+</body>
+</html>
